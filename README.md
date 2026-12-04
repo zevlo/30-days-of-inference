@@ -1,0 +1,45 @@
+# 30 Days of Inference Labs
+
+Hands-on engineering lab notebook covering **AI Infrastructure and Inference Platform Engineering**: Kubernetes GPU operations, vLLM serving and tuning, latency and throughput benchmarking, and ephemeral cloud GPU deployments on GCP with Terraform and Helm.
+
+## Environments
+
+| Environment | Hardware | Purpose |
+| :--- | :--- | :--- |
+| **Local Homelab (`k3s`)** | NVIDIA RTX A2000 (6 GB, Ampere `sm_86`) | Daily serving experiments, DCGM and Prometheus metrics, GPU time-slicing, Kueue, and Python benchmark dev ($0/hr). |
+| **Cloud (GCP)** | Ephemeral Spot NVIDIA L4 (24 GB, Ada `sm_89`) | Terraform and Helm GKE/K8s cluster provisioning, GPU autoscaling, native FP8 quantization, and real $/1M token benchmarks. |
+
+## Daily Log Index
+
+| Day | Date | Title | Key Takeaway |
+| :--- | :--- | :--- | :--- |
+| [Day 01](./days/day-01/README.md) | 2026-12-03 | Baseline Health, Streaming, and Metrics Check | 1-minute Grafana rate averages hide burst speed (13 vs. 26 tok/s) and 15s scrapes miss short GPU spikes; client timing is needed. |
+
+## 4-Week Lab Plan
+
+| Week | Days | Environment | Focus |
+| :--- | :--- | :--- | :--- |
+| **Week 1** | Days 1 to 7 | Local A2000 | Baseline health and metrics, Python SSE timer (TTFT/ITL), prefix caching, concurrent batching, CUDA graphs vs. eager mode, KV-cache FP8, OOM and cold-start drills. |
+| **Week 2** | Days 8 to 14 | Local A2000 | GPU time-slicing, Kueue job queueing, Prometheus GPU alerts, quantized model swaps, reusable Python benchmark CLI. |
+| **Week 3** | Days 15 to 21 | GCP (Terraform) | Ephemeral 1-GPU GKE/K8s cluster via Terraform, Helm GPU Operator + DCGM + Prometheus/Grafana, `nvidia-smi` verification, clean `terraform destroy`. |
+| **Week 4** | Days 22 to 30 | GCP (Terraform) | vLLM via Helm on L4, live Grafana health charts, KEDA/HPA autoscaling on `vllm:num_requests_waiting`, BF16 vs. FP8 + prefix caching benchmark, Go vs. Rust decision. |
+
+## Repository Layout
+
+```text
+30-days-of-inference/
+├── README.md              # Overview, environments, and daily log index
+├── days/
+│   └── day-01/
+│       ├── README.md      # Day 01 notes (auto-renders on GitHub)
+│       └── baseline.png   # Day 01 Grafana screenshot
+├── scripts/               # Reusable Python, Go, or Rust benchmark tools
+└── terraform/             # Ephemeral GCP Terraform + Helm configs (Weeks 3 to 4)
+```
+
+## Milestone Progress
+
+- [ ] **Week 1 (Days 1 to 7):** Local RTX A2000 vLLM tuning and baseline benchmarks
+- [ ] **Week 2 (Days 8 to 14):** Local Kubernetes GPU ops (Time-Slicing, Kueue, alerts) and benchmark CLI
+- [ ] **Week 3 (Days 15 to 21):** Ephemeral GCP 1-GPU cluster via Terraform and Helm
+- [ ] **Week 4 (Days 22 to 30):** Cloud vLLM autoscaling and BF16 vs. FP8 cost/latency benchmark
