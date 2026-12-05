@@ -1,0 +1,16 @@
+Running 1 warmup request...
+Warmup done: TTFT=153.6 ms, out=4 tok
+
+Run    In  Out  TTFT(ms)  ITL avg  ITL p50  ITL p95  Decode tok/s  E2E tok/s
+----------------------------------------------------------------------------
+1      14   50     124.1     32.9     33.2     36.0         30.37      28.78
+2      15   50     124.3     32.7     33.3     36.5         30.57      28.95
+3      17   50     121.4     32.7     33.2     36.5         30.62      29.04
+4      19   50     117.9     33.1     33.2     38.3         30.23      28.76
+5      15   50     128.5     33.1     33.6     36.3         30.22      28.57
+
+Summary across 5 runs:
+  TTFT p50:         124.1 ms
+  ITL avg (mean):   32.9 ms
+  Decode speed avg: 30.40 tok/s
+  E2E speed avg:    28.82 tok/s

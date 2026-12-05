@@ -14,6 +14,7 @@ Hands-on engineering lab notebook covering **AI Infrastructure and Inference Pla
 | Day | Date | Title | Key Takeaway |
 | :--- | :--- | :--- | :--- |
 | [Day 01](./days/day-01/README.md) | 2026-12-03 | Baseline Health, Streaming, and Metrics Check | 1-minute Grafana rate averages hide burst speed (13 vs. 26 tok/s) and 15s scrapes miss short GPU spikes; client timing is needed. |
+| [Day 02](./days/day-02/README.md) | 2026-12-04 | Python Streaming Timer for TTFT, ITL, and Token Speed | Client ITL (~33.5 ms, ~30 tok/s) matches server `/metrics`; ~20 ms port-forward TTFT overhead; shorter outputs lower E2E tok/s. |
 
 ## 4-Week Lab Plan
 
