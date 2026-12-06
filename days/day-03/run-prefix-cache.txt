@@ -1,0 +1,17 @@
+Run ID: 3422abf3
+Metrics before -> queries: 13793, hits: 9088
+
+Req  Role            In  Out   TTFT(ms)   ITL(ms)  Total(s)
+-----------------------------------------------------------
+1    Cold (miss)   2013   80      763.2      32.1      3.30
+2    Warm (hit)    2013   80      128.3      33.1      2.75
+3    Warm (hit)    2013   72      123.2      32.7      2.45
+4    Warm (hit)    2014   80      126.3      33.2      2.75
+5    Warm (hit)    2016   80      121.8      33.1      2.73
+
+Summary:
+  Request #1 TTFT (cold):         763.2 ms
+  Requests #2-#5 TTFT (median):   124.7 ms (6.12x faster)
+  Prefix cache queries (delta):   10069 tokens
+  Prefix cache hits (delta):      7936 tokens
+  Prefix cache hit rate (run):    78.8%
