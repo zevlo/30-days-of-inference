@@ -16,6 +16,7 @@ Hands-on engineering lab notebook covering **AI Infrastructure and Inference Pla
 | [Day 01](./days/day-01/README.md) | 2026-12-03 | Baseline Health, Streaming, and Metrics Check | 1-minute Grafana rate averages hide burst speed (13 vs. 26 tok/s) and 15s scrapes miss short GPU spikes; client timing is needed. |
 | [Day 02](./days/day-02/README.md) | 2026-12-04 | Python Streaming Timer for TTFT, ITL, and Token Speed | Client ITL (~33.5 ms, ~30 tok/s) matches server `/metrics`; ~20 ms port-forward TTFT overhead; shorter outputs lower E2E tok/s. |
 | [Day 03](./days/day-03/README.md) | 2026-12-05 | Prefix Caching on Shared System Prompts | Reusing a ~2k-token prefix cut TTFT 6.12x (763.2 ms to 124.7 ms) at a 78.8% cache hit rate; decode ITL stayed flat (~33 ms). |
+| [Day 04](./days/day-04/README.md) | 2026-12-06 | Concurrent Batching Curve and Queue Depth | Batching 1 to 4 scaled throughput 3.95x (29.2 to 115.4 tok/s) with flat ITL (~33.6 ms); at 8, `--max-num-seqs 4` spiked tail TTFT 27x (4.37 s) at only 8.9% KV. |
 
 ## 4-Week Lab Plan
 
