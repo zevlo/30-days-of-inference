@@ -1,0 +1,49 @@
+FIRST                  LAST                   EVENT                         COUNT    REASON              OBJ                     MSG
+<nil>                  <nil>                  2026-12-10T04:30:49.099643Z   <none>   Scheduled           vllm-c46f4dd7b-9jdzt    Successfully assigned vllm/vllm-c46f4dd7b-9jdzt to dell
+<nil>                  <nil>                  2026-12-10T04:13:12.189215Z   <none>   Scheduled           vllm-c46f4dd7b-dt5zh    Successfully assigned vllm/vllm-c46f4dd7b-dt5zh to dell
+<nil>                  <nil>                  2026-12-10T04:23:58.836427Z   <none>   Scheduled           vllm-f46f85b48-g2lzz    Successfully assigned vllm/vllm-f46f85b48-g2lzz to dell
+<nil>                  <nil>                  2026-12-10T04:03:50.194098Z   <none>   Scheduled           vllm-c46f4dd7b-9ndjz    Successfully assigned vllm/vllm-c46f4dd7b-9ndjz to dell
+<nil>                  <nil>                  2026-12-10T04:06:13.071784Z   <none>   Scheduled           vllm-84c7f46cf7-zx5k9   Successfully assigned vllm/vllm-84c7f46cf7-zx5k9 to dell
+<nil>                  <nil>                  2026-12-10T04:03:20.265759Z   <none>   FailedScheduling    vllm-c46f4dd7b-9ndjz    0/4 nodes are available: 1 Insufficient nvidia.com/gpu, 3 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+2026-12-10T04:03:19Z   2026-12-10T04:03:19Z   <nil>                         1        SuccessfulDelete    vllm-c46f4dd7b          Deleted pod: vllm-c46f4dd7b-qwz8b
+2026-12-10T04:03:19Z   2026-12-10T04:03:19Z   <nil>                         1        Killing             vllm-c46f4dd7b-qwz8b    Stopping container vllm
+2026-12-10T04:03:20Z   2026-12-10T04:03:20Z   <nil>                         1        SuccessfulCreate    vllm-c46f4dd7b          Created pod: vllm-c46f4dd7b-9ndjz
+2026-12-10T04:03:50Z   2026-12-10T04:03:50Z   <nil>                         1        Started             vllm-c46f4dd7b-9ndjz    Container started
+2026-12-10T04:03:50Z   2026-12-10T04:03:50Z   <nil>                         1        Created             vllm-c46f4dd7b-9ndjz    Container created
+2026-12-10T04:03:50Z   2026-12-10T04:03:50Z   <nil>                         1        Pulled              vllm-c46f4dd7b-9ndjz    Container image "vllm/vllm-openai:v0.34.0" already present on machine and can be accessed by the pod
+2026-12-10T04:04:10Z   2026-12-10T04:04:40Z   <nil>                         4        Unhealthy           vllm-c46f4dd7b-9ndjz    Startup probe failed: Get "http://10.42.4.123:8000/health": dial tcp 10.42.4.123:8000: connect: connection refused
+2026-12-10T04:05:41Z   2026-12-10T04:05:41Z   <nil>                         1        SuccessfulDelete    vllm-c46f4dd7b          Deleted pod: vllm-c46f4dd7b-9ndjz
+2026-12-10T04:05:41Z   2026-12-10T04:05:41Z   <nil>                         1        Killing             vllm-c46f4dd7b-9ndjz    Stopping container vllm
+2026-12-10T04:06:12Z   2026-12-10T04:06:12Z   <nil>                         1        ScalingReplicaSet   vllm                    Scaled up replica set vllm-84c7f46cf7 from 0 to 1
+2026-12-10T04:06:13Z   2026-12-10T04:06:13Z   <nil>                         1        SuccessfulCreate    vllm-84c7f46cf7         Created pod: vllm-84c7f46cf7-zx5k9
+2026-12-10T04:06:33Z   2026-12-10T04:10:43Z   <nil>                         14       Unhealthy           vllm-84c7f46cf7-zx5k9   Startup probe failed: Get "http://10.42.4.124:8000/health": dial tcp 10.42.4.124:8000: connect: connection refused
+2026-12-10T04:07:35Z   2026-12-10T04:11:13Z   <nil>                         11       BackOff             vllm-84c7f46cf7-zx5k9   Back-off restarting failed container vllm in pod vllm-84c7f46cf7-zx5k9_vllm(021d541a-ca4c-41d2-ab04-e073b3dba7f5)
+2026-12-10T04:06:13Z   2026-12-10T04:12:20Z   <nil>                         6        Created             vllm-84c7f46cf7-zx5k9   Container created
+2026-12-10T04:06:13Z   2026-12-10T04:12:20Z   <nil>                         6        Pulled              vllm-84c7f46cf7-zx5k9   Container image "vllm/vllm-openai:v0.34.0" already present on machine and can be accessed by the pod
+2026-12-10T04:06:13Z   2026-12-10T04:12:21Z   <nil>                         6        Started             vllm-84c7f46cf7-zx5k9   Container started
+2026-12-10T04:12:43Z   2026-12-10T04:12:43Z   <nil>                         1        SuccessfulDelete    vllm-84c7f46cf7         Deleted pod: vllm-84c7f46cf7-zx5k9
+2026-12-10T04:12:43Z   2026-12-10T04:12:43Z   <nil>                         1        ScalingReplicaSet   vllm                    Scaled down replica set vllm-84c7f46cf7 from 1 to 0
+2026-12-10T04:12:43Z   2026-12-10T04:12:43Z   <nil>                         1        Killing             vllm-84c7f46cf7-zx5k9   Stopping container vllm
+2026-12-10T04:13:12Z   2026-12-10T04:13:12Z   <nil>                         1        Created             vllm-c46f4dd7b-dt5zh    Container created
+2026-12-10T04:13:12Z   2026-12-10T04:13:12Z   <nil>                         1        Started             vllm-c46f4dd7b-dt5zh    Container started
+2026-12-10T04:13:12Z   2026-12-10T04:13:12Z   <nil>                         1        Pulled              vllm-c46f4dd7b-dt5zh    Container image "vllm/vllm-openai:v0.34.0" already present on machine and can be accessed by the pod
+2026-12-10T04:13:12Z   2026-12-10T04:13:12Z   <nil>                         1        SuccessfulCreate    vllm-c46f4dd7b          Created pod: vllm-c46f4dd7b-dt5zh
+2026-12-10T04:13:32Z   2026-12-10T04:14:02Z   <nil>                         4        Unhealthy           vllm-c46f4dd7b-dt5zh    Startup probe failed: Get "http://10.42.4.125:8000/health": dial tcp 10.42.4.125:8000: connect: connection refused
+2026-12-10T04:22:34Z   2026-12-10T04:22:34Z   <nil>                         1        Killing             vllm-c46f4dd7b-dt5zh    Stopping container vllm
+2026-12-08T01:43:19Z   2026-12-10T04:22:34Z   <nil>                         7        ScalingReplicaSet   vllm                    Scaled down replica set vllm-c46f4dd7b from 1 to 0
+2026-12-10T04:22:34Z   2026-12-10T04:22:34Z   <nil>                         1        SuccessfulDelete    vllm-c46f4dd7b          Deleted pod: vllm-c46f4dd7b-dt5zh
+2026-12-10T04:23:58Z   2026-12-10T04:23:58Z   <nil>                         1        ScalingReplicaSet   vllm                    Scaled up replica set vllm-f46f85b48 from 0 to 1
+2026-12-10T04:23:58Z   2026-12-10T04:23:58Z   <nil>                         1        SuccessfulCreate    vllm-f46f85b48          Created pod: vllm-f46f85b48-g2lzz
+2026-12-10T04:23:59Z   2026-12-10T04:23:59Z   <nil>                         1        Created             vllm-f46f85b48-g2lzz    Container created
+2026-12-10T04:23:59Z   2026-12-10T04:23:59Z   <nil>                         1        Pulled              vllm-f46f85b48-g2lzz    Container image "vllm/vllm-openai:v0.34.0" already present on machine and can be accessed by the pod
+2026-12-10T04:23:59Z   2026-12-10T04:23:59Z   <nil>                         1        Started             vllm-f46f85b48-g2lzz    Container started
+2026-12-10T04:24:19Z   2026-12-10T04:25:09Z   <nil>                         6        Unhealthy           vllm-f46f85b48-g2lzz    Startup probe failed: Get "http://10.42.4.126:8000/health": dial tcp 10.42.4.126:8000: connect: connection refused
+2026-12-10T04:30:18Z   2026-12-10T04:30:18Z   <nil>                         1        Killing             vllm-f46f85b48-g2lzz    Stopping container vllm
+2026-12-10T04:30:18Z   2026-12-10T04:30:18Z   <nil>                         1        SuccessfulDelete    vllm-f46f85b48          Deleted pod: vllm-f46f85b48-g2lzz
+2026-12-10T04:30:18Z   2026-12-10T04:30:18Z   <nil>                         1        ScalingReplicaSet   vllm                    Scaled down replica set vllm-f46f85b48 from 1 to 0
+2026-11-24T05:02:45Z   2026-12-10T04:30:48Z   <nil>                         8        ScalingReplicaSet   vllm                    Scaled up replica set vllm-c46f4dd7b from 0 to 1
+2026-12-10T04:30:49Z   2026-12-10T04:30:49Z   <nil>                         1        SuccessfulCreate    vllm-c46f4dd7b          Created pod: vllm-c46f4dd7b-9jdzt
+2026-12-10T04:30:49Z   2026-12-10T04:30:49Z   <nil>                         1        Started             vllm-c46f4dd7b-9jdzt    Container started
+2026-12-10T04:30:49Z   2026-12-10T04:30:49Z   <nil>                         1        Created             vllm-c46f4dd7b-9jdzt    Container created
+2026-12-10T04:30:49Z   2026-12-10T04:30:49Z   <nil>                         1        Pulled              vllm-c46f4dd7b-9jdzt    Container image "vllm/vllm-openai:v0.34.0" already present on machine and can be accessed by the pod
+2026-12-10T04:31:09Z   2026-12-10T04:31:39Z   <nil>                         4        Unhealthy           vllm-c46f4dd7b-9jdzt    Startup probe failed: Get "http://10.42.4.127:8000/health": dial tcp 10.42.4.127:8000: connect: connection refused

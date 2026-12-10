@@ -19,6 +19,7 @@ Hands-on engineering lab notebook covering **AI Infrastructure and Inference Pla
 | [Day 04](./days/day-04/README.md) | 2026-12-06 | Concurrent Batching Curve and Queue Depth | Batching 1 to 4 scaled throughput 3.95x (29.2 to 115.4 tok/s) with flat ITL (~33.6 ms); at 8, `--max-num-seqs 4` spiked tail TTFT 27x (4.37 s) at only 8.9% KV. |
 | [Day 05](./days/day-05/README.md) | 2026-12-07 | CUDA Graphs vs. Eager Mode | Removing `--enforce-eager` (`[1, 2, 4]`) sped up decode 2.51x (30.9 to 77.6 tok/s; 273.3 sys tok/s), but activation memory cut KV cache 59% (8,570 to 3,475 tokens), blocking 4096 context on 6 GB. |
 | [Day 06](./days/day-06/README.md) | 2026-12-08 | FP8 KV-Cache Compression on Ampere | `--kv-cache-dtype fp8` switched `sm_86` to `FLASHINFER`, growing KV capacity +30.4% (8,570 to 11,176 tok, fitting 8192) at ~2-6% eager ITL cost; FlashInfer + CUDA Graphs hit 0 KV blocks even at 0.95 util. |
+| [Day 07](./days/day-07/README.md) | 2026-12-09 | Controlled GPU OOM Crash and Cold-Start Drill | Forced 6x `CrashLoopBackOff` with DCGM VRAM sawtooth (`~3.7 GiB -> 0`, clean XID/ECC); no-PVC cold start added `25.66 s` download (`8.6x` model load, `51 s -> 78 s` app ready, `60 s -> 81 s` K8s `Ready`); caught ArgoCD SSA `emptyDir` conflict. |
 
 ## 4-Week Lab Plan
 
@@ -44,7 +45,7 @@ Hands-on engineering lab notebook covering **AI Infrastructure and Inference Pla
 
 ## Milestone Progress
 
-- [ ] **Week 1 (Days 1 to 7):** Local RTX A2000 vLLM tuning and baseline benchmarks
+- [x] **Week 1 (Days 1 to 7):** Local RTX A2000 vLLM tuning and baseline benchmarks
 - [ ] **Week 2 (Days 8 to 14):** Local Kubernetes GPU ops (Time-Slicing, Kueue, alerts) and benchmark CLI
 - [ ] **Week 3 (Days 15 to 21):** Ephemeral GCP 1-GPU cluster via Terraform and Helm
 - [ ] **Week 4 (Days 22 to 30):** Cloud vLLM autoscaling and BF16 vs. FP8 cost/latency benchmark
