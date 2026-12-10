@@ -1,0 +1,10 @@
+baseline: capacity=1 allocatable=1
+timesliced: capacity=2 allocatable=2 replicas_label=2
+=== gpu-slice-a ===
+name, uuid, memory.total [MiB]
+NVIDIA RTX A2000, GPU-e830f4bb-4d2d-08bd-f008-788430e946d8, 6138 MiB
+=== gpu-slice-b ===
+name, uuid, memory.total [MiB]
+NVIDIA RTX A2000, GPU-e830f4bb-4d2d-08bd-f008-788430e946d8, 6138 MiB
+reverted: capacity=2 allocatable=2
+reverted_final: capacity=1 allocatable=1 replicas_label=1

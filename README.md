@@ -20,6 +20,7 @@ Hands-on engineering lab notebook covering **AI Infrastructure and Inference Pla
 | [Day 05](./days/day-05/README.md) | 2026-12-07 | CUDA Graphs vs. Eager Mode | Removing `--enforce-eager` (`[1, 2, 4]`) sped up decode 2.51x (30.9 to 77.6 tok/s; 273.3 sys tok/s), but activation memory cut KV cache 59% (8,570 to 3,475 tokens), blocking 4096 context on 6 GB. |
 | [Day 06](./days/day-06/README.md) | 2026-12-08 | FP8 KV-Cache Compression on Ampere | `--kv-cache-dtype fp8` switched `sm_86` to `FLASHINFER`, growing KV capacity +30.4% (8,570 to 11,176 tok, fitting 8192) at ~2-6% eager ITL cost; FlashInfer + CUDA Graphs hit 0 KV blocks even at 0.95 util. |
 | [Day 07](./days/day-07/README.md) | 2026-12-09 | Controlled GPU OOM Crash and Cold-Start Drill | Forced 6x `CrashLoopBackOff` with DCGM VRAM sawtooth (`~3.7 GiB -> 0`, clean XID/ECC); no-PVC cold start added `25.66 s` download (`8.6x` model load, `51 s -> 78 s` app ready, `60 s -> 81 s` K8s `Ready`); caught ArgoCD SSA `emptyDir` conflict. |
+| [Day 08](./days/day-08/README.md) | 2026-12-10 | GPU Time-Slicing and VRAM Isolation Test | Time-slicing (`replicas: 2`) split FP16 compute 50/50 (`28.08` -> `13.07+13.08 TFLOPS`, `6.9%` overhead), but `3.5 GiB` in pod A OOMed pod B (`1.95 GiB` free), proving zero VRAM isolation; reverted to 1 exclusive GPU. |
 
 ## 4-Week Lab Plan
 

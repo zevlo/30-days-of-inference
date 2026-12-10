@@ -1,0 +1,5 @@
+=== SOLO RUN (gpu-slice-a only) ===
+gpu-slice-a: 400 matmuls in 1.958s (28.08 TFLOPS)
+=== CONCURRENT RUN (gpu-slice-a + gpu-slice-b together) ===
+gpu-slice-a: 400 matmuls in 4.205s (13.07 TFLOPS)
+gpu-slice-b: 400 matmuls in 4.205s (13.08 TFLOPS)

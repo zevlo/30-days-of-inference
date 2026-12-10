@@ -1,0 +1,6 @@
+=== VRAM ISOLATION TEST ===
+gpu-slice-b sees before alloc: free=1.95 GiB / total=5.66 GiB
+[W1210 23:50:51.885152705 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3221225472 bytes (free: 2097414144, total: 6079971328).
+[W1210 23:50:51.885338749 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3221225472 bytes (free: 2097414144, total: 6079971328).
+gpu-slice-b OOM as expected: CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 5.66 GiB of which 1.95 GiB is free. Including non-PyTorch memory, this process has 98.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+gpu-slice-a allocated 3.50 GiB | GPU free=2.05 GiB / total=5.66 GiB
