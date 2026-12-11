@@ -1,0 +1,85 @@
+=== ResourceFlavor ===
+NAME        AGE
+rtx-a2000   21m
+=== ClusterQueue ===
+NAME           COHORT   STRATEGY     PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+local-gpu-cq            StrictFIFO   0                   0                    True     Ready
+=== LocalQueue ===
+NAME     CLUSTERQUEUE   PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+gpu-lq   local-gpu-cq   0                   0                    True     Ready
+=== ClusterQueue Describe ===
+Name:         local-gpu-cq
+Namespace:    
+Labels:       <none>
+Annotations:  argocd.argoproj.io/tracking-id: kueue-config:kueue.x-k8s.io/ClusterQueue:gpu-jobs/local-gpu-cq
+API Version:  kueue.x-k8s.io/v1beta2
+Kind:         ClusterQueue
+Metadata:
+  Creation Timestamp:  2026-12-11T17:25:16Z
+  Finalizers:
+    kueue.x-k8s.io/resource-in-use
+  Generation:        1
+  Resource Version:  12457516
+  UID:               7e6483a3-6ff7-4c42-9b22-46a51f61bbec
+Spec:
+  Flavor Fungibility:
+    When Can Borrow:   MayStopSearch
+    When Can Preempt:  TryNextFlavor
+  Namespace Selector:
+  Preemption:
+    Borrow Within Cohort:
+      Policy:               Never
+    Reclaim Within Cohort:  Never
+    Within Cluster Queue:   Never
+  Queueing Strategy:        StrictFIFO
+  Resource Groups:
+    Covered Resources:
+      cpu
+      memory
+      nvidia.com/gpu
+    Flavors:
+      Name:  rtx-a2000
+      Resources:
+        Name:           cpu
+        Nominal Quota:  6
+        Name:           memory
+        Nominal Quota:  24Gi
+        Name:           nvidia.com/gpu
+        Nominal Quota:  1
+  Stop Policy:          None
+Status:
+  Admitted Workloads:  0
+  Conditions:
+    Last Transition Time:  2026-12-11T17:25:17Z
+    Message:               Can admit new workloads
+    Observed Generation:   1
+    Reason:                Ready
+    Status:                True
+    Type:                  Active
+  Flavors Reservation:
+    Name:  rtx-a2000
+    Resources:
+      Borrowed:  0
+      Name:      cpu
+      Total:     0
+      Borrowed:  0
+      Name:      memory
+      Total:     0
+      Borrowed:  0
+      Name:      nvidia.com/gpu
+      Total:     0
+  Flavors Usage:
+    Name:  rtx-a2000
+    Resources:
+      Borrowed:         0
+      Name:             cpu
+      Total:            0
+      Borrowed:         0
+      Name:             memory
+      Total:            0
+      Borrowed:         0
+      Name:             nvidia.com/gpu
+      Total:            0
+  Pending Workloads:    0
+  Reserving Workloads:  0
+Events:                 <none>

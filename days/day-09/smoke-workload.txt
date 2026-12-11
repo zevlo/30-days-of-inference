@@ -1,0 +1,105 @@
+=== Job ===
+NAME               STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS   IMAGES         SELECTOR
+kueue-smoke-test   Complete   1/1           8s         21s   check        busybox:1.37   batch.kubernetes.io/controller-uid=a66a2818-e290-424e-b72a-58427f5267e5
+=== Pod (confirm node=dell and injected nodeSelector) ===
+NAME                     READY   STATUS      RESTARTS   AGE   IP            NODE   NOMINATED NODE   READINESS GATES
+kueue-smoke-test-qcw9q   0/1     Completed   0          21s   10.42.4.135   dell   <none>           <none>
+nodeSelector={"nvidia.com/gpu.product":"NVIDIA-RTX-A2000"}
+=== Pod Logs ===
+Kueue admitted on node: kueue-smoke-test-qcw9q
+=== Kueue Workload ===
+NAME                         QUEUE    RESERVED IN    ADMITTED   FINISHED   AGE
+job-kueue-smoke-test-8e763   gpu-lq   local-gpu-cq   True       True       22s
+Name:         job-kueue-smoke-test-8e763
+Namespace:    gpu-jobs
+Labels:       kueue.x-k8s.io/job-uid=a66a2818-e290-424e-b72a-58427f5267e5
+Annotations:  <none>
+API Version:  kueue.x-k8s.io/v1beta2
+Kind:         Workload
+Metadata:
+  Creation Timestamp:  2026-12-11T17:47:15Z
+  Generation:          1
+  Owner References:
+    API Version:           batch/v1
+    Block Owner Deletion:  true
+    Controller:            true
+    Kind:                  Job
+    Name:                  kueue-smoke-test
+    UID:                   a66a2818-e290-424e-b72a-58427f5267e5
+  Resource Version:        12460787
+  UID:                     fc686a2a-810e-42f3-bd78-c8bbdcc770b7
+Spec:
+  Active:  true
+  Pod Sets:
+    Count:  1
+    Name:   main
+    Template:
+      Metadata:
+        Labels:
+          batch.kubernetes.io/job-name:  kueue-smoke-test
+      Spec:
+        Containers:
+          Command:
+            sh
+            -c
+            echo 'Kueue admitted on node:' $(hostname); sleep 5
+          Image:              busybox:1.37
+          Image Pull Policy:  IfNotPresent
+          Name:               check
+          Resources:
+            Requests:
+              Cpu:                     100m
+              Memory:                  64Mi
+          Termination Message Path:    /dev/termination-log
+          Termination Message Policy:  File
+        Dns Policy:                    ClusterFirst
+        Restart Policy:                Never
+        Scheduler Name:                default-scheduler
+        Security Context:
+        Termination Grace Period Seconds:  30
+    Topology Request:
+      Pod Index Label:  batch.kubernetes.io/job-completion-index
+  Priority:             0
+  Queue Name:           gpu-lq
+Status:
+  Admission:
+    Cluster Queue:  local-gpu-cq
+    Pod Set Assignments:
+      Count:  1
+      Flavors:
+        Cpu:     rtx-a2000
+        Memory:  rtx-a2000
+      Name:      main
+      Resource Usage:
+        Cpu:     100m
+        Memory:  64Mi
+  Conditions:
+    Last Transition Time:  2026-12-11T17:47:15Z
+    Message:               Quota reserved in ClusterQueue local-gpu-cq
+    Observed Generation:   1
+    Reason:                QuotaReserved
+    Status:                True
+    Type:                  QuotaReserved
+    Last Transition Time:  2026-12-11T17:47:15Z
+    Message:               The workload is admitted
+    Observed Generation:   1
+    Reason:                Admitted
+    Status:                True
+    Type:                  Admitted
+    Last Transition Time:  2026-12-11T17:47:23Z
+    Message:               Reached expected number of succeeded pods
+    Observed Generation:   1
+    Reason:                Succeeded
+    Status:                True
+    Type:                  Finished
+    Last Transition Time:  2026-12-11T17:47:23Z
+    Message:               All pods reached readiness and the workload is running
+    Observed Generation:   1
+    Reason:                Recovered
+    Status:                True
+    Type:                  PodsReady
+Events:
+  Type    Reason         Age   From             Message
+  ----    ------         ----  ----             -------
+  Normal  QuotaReserved  23s   kueue-admission  Quota reserved in ClusterQueue local-gpu-cq, wait time since queued was 0s
+  Normal  Admitted       23s   kueue-admission  Admitted by ClusterQueue local-gpu-cq, wait time since reservation was 0s

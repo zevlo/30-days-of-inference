@@ -1,0 +1,15 @@
+=== ArgoCD Apps ===
+NAME           SYNC STATUS   HEALTH STATUS
+kueue          Synced        Healthy
+kueue-config   Synced        Healthy
+=== Kueue Controller Pod ===
+NAME                                        READY   STATUS    RESTARTS   AGE   IP           NODE     NOMINATED NODE   READINESS GATES
+kueue-controller-manager-7bbcf84444-jq7gk   1/1     Running   0          21m   10.42.2.64   k3s-w2   <none>           <none>
+=== Kueue Certificates ===
+NAME                           READY   SECRET                         AGE
+kueue-metrics-cert             True    kueue-metrics-server-cert      22m
+kueue-serving-cert             True    kueue-webhook-server-cert      22m
+kueue-visibility-server-cert   True    kueue-visibility-server-cert   22m
+=== vLLM Health Check (untouched) ===
+NAME                   READY   STATUS    RESTARTS   AGE   IP            NODE   NOMINATED NODE   READINESS GATES
+vllm-c46f4dd7b-zqrhx   1/1     Running   0          17h   10.42.4.134   dell   <none>           <none>
