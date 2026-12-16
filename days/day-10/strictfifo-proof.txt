@@ -1,0 +1,56 @@
+=== MID-FLIGHT (EXPECT PENDING WORKLOADS: 2) ===
+2026-12-16T04:24:26Z
+NAME           COHORT   STRATEGY     PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+local-gpu-cq            StrictFIFO   2                   1                    True     Ready
+NAME     CLUSTERQUEUE   PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+gpu-lq   local-gpu-cq   2                   1                    True     Ready
+NAME         SUSPEND   ACTIVE   SUCCEEDED   CREATED
+fifo-cpu-3   true      <none>   <none>      2026-12-16T04:24:18Z
+fifo-gpu-1   false     1        <none>      2026-12-16T04:24:14Z
+fifo-gpu-2   true      <none>   <none>      2026-12-16T04:24:16Z
+NAME                   QUEUE    RESERVED IN    ADMITTED   FINISHED   AGE
+job-fifo-cpu-3-83664   gpu-lq                                        10s
+job-fifo-gpu-1-d1b0b   gpu-lq   local-gpu-cq   True                  14s
+job-fifo-gpu-2-06f65   gpu-lq                  False                 12s
+NAME               READY   STATUS    RESTARTS   AGE   IP            NODE   NOMINATED NODE   READINESS GATES
+fifo-gpu-1-n7bxc   1/1     Running   0          14s   10.42.4.139   dell   <none>           <none>
+=== AFTER COMPLETION ===
+NAME           COHORT   STRATEGY     PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+local-gpu-cq            StrictFIFO   0                   1                    True     Ready
+NAME                   QUEUE    RESERVED IN    ADMITTED   FINISHED   AGE
+job-fifo-cpu-3-83664   gpu-lq   local-gpu-cq   True       True       42s
+job-fifo-gpu-1-d1b0b   gpu-lq   local-gpu-cq   True       True       46s
+job-fifo-gpu-2-06f65   gpu-lq   local-gpu-cq   True       True       44s
+NAME               READY   STATUS      RESTARTS   AGE   IP            NODE   NOMINATED NODE   READINESS GATES
+fifo-cpu-3-gzbm7   0/1     Completed   0          16s   10.42.4.141   dell   <none>           <none>
+fifo-gpu-1-n7bxc   0/1     Completed   0          47s   10.42.4.139   dell   <none>           <none>
+fifo-gpu-2-d2wnf   0/1     Completed   0          16s   10.42.4.140   dell   <none>           <none>
+=== LOGS ===
+[2026-12-16T04:24:16.768482+00:00] START fifo-gpu-1 on NVIDIA RTX A2000
+[2026-12-16T04:24:41.973495+00:00] END   fifo-gpu-1
+[2026-12-16T04:24:47.060068+00:00] START fifo-gpu-2 on NVIDIA RTX A2000
+[2026-12-16T04:24:57.276450+00:00] END   fifo-gpu-2
+2026-12-16T04:24:45Z START fifo-cpu-3
+2026-12-16T04:24:48Z END   fifo-cpu-3
+=== EVENTS ===
+--- workload.kueue.x-k8s.io/job-fifo-cpu-3-83664 ---
+Events:
+  Type    Reason         Age   From             Message
+  ----    ------         ----  ----             -------
+  Normal  QuotaReserved  17s   kueue-admission  Quota reserved in ClusterQueue local-gpu-cq, wait time since queued was 27s
+  Normal  Admitted       17s   kueue-admission  Admitted by ClusterQueue local-gpu-cq, wait time since reservation was 1s
+--- workload.kueue.x-k8s.io/job-fifo-gpu-1-d1b0b ---
+Events:
+  Type    Reason         Age   From             Message
+  ----    ------         ----  ----             -------
+  Normal  QuotaReserved  47s   kueue-admission  Quota reserved in ClusterQueue local-gpu-cq, wait time since queued was 1s
+  Normal  Admitted       47s   kueue-admission  Admitted by ClusterQueue local-gpu-cq, wait time since reservation was 1s
+--- workload.kueue.x-k8s.io/job-fifo-gpu-2-06f65 ---
+Events:
+  Type     Reason           Age                From             Message
+  ----     ------           ----               ----             -------
+  Warning  WaitingForQuota  45s                kueue-admission  couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed
+  Warning  WaitingForQuota  45s (x2 over 45s)  kueue-admission  couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed
+  Warning  WaitingForQuota  45s (x2 over 45s)  kueue-admission  couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed
+  Normal   QuotaReserved    17s                kueue-admission  Quota reserved in ClusterQueue local-gpu-cq, wait time since queued was 29s
+  Normal   Admitted         17s                kueue-admission  Admitted by ClusterQueue local-gpu-cq, wait time since reservation was 1s

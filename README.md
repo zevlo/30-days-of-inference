@@ -22,6 +22,7 @@ Hands-on engineering lab notebook covering **AI Infrastructure and Inference Pla
 | [Day 07](./days/day-07/README.md) | 2026-12-09 | Controlled GPU OOM Crash and Cold-Start Drill | Forced 6x `CrashLoopBackOff` with DCGM VRAM sawtooth (`~3.7 GiB -> 0`, clean XID/ECC); no-PVC cold start added `25.66 s` download (`8.6x` model load, `51 s -> 78 s` app ready, `60 s -> 81 s` K8s `Ready`); caught ArgoCD SSA `emptyDir` conflict. |
 | [Day 08](./days/day-08/README.md) | 2026-12-10 | GPU Time-Slicing and VRAM Isolation Test | Time-slicing (`replicas: 2`) split FP16 compute 50/50 (`28.08` -> `13.07+13.08 TFLOPS`, `6.9%` overhead), but `3.5 GiB` in pod A OOMed pod B (`1.95 GiB` free), proving zero VRAM isolation; reverted to 1 exclusive GPU. |
 | [Day 09](./days/day-09/README.md) | 2026-12-11 | Deploy Kueue and Configure Local GPU Queues | Deployed Kueue `0.21.1` (`v1beta2`) via ArgoCD + `cert-manager` on `k3s-w2` (`Synced`/`Healthy`, `vllm` untouched) with `rtx-a2000` flavor and `StrictFIFO` `local-gpu-cq` (`1` GPU); smoke-test job admitted in `0s` and ran on `dell` (`8s`). |
+| [Day 10](./days/day-10/README.md) | 2026-12-15 | GPU Job Queueing and StrictFIFO Test Under Kueue | Queued 2 1-GPU jobs cleanly on 1 RTX A2000 (`0s` vs. `44s` wait, `0` pending pods, `27.21` / `26.78 TFLOPS`); proved `StrictFIFO` blocked a `100m` CPU job (`27s` wait) behind a waiting GPU job despite `5` free CPUs; restored `vllm` cleanly. |
 
 ## 4-Week Lab Plan
 

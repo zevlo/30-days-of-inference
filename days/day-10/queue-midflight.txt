@@ -1,0 +1,134 @@
+=== TIMESTAMP ===
+2026-12-16T04:22:37Z
+=== CLUSTERQUEUE ===
+NAME           COHORT   STRATEGY     PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+local-gpu-cq            StrictFIFO   1                   1                    True     Ready
+=== LOCALQUEUE ===
+NAME     CLUSTERQUEUE   PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+gpu-lq   local-gpu-cq   1                   1                    True     Ready
+=== JOBS ===
+NAME        SUSPEND   ACTIVE   SUCCEEDED   CREATED
+gpu-job-1   false     1        <none>      2026-12-16T04:22:27Z
+gpu-job-2   true      <none>   <none>      2026-12-16T04:22:29Z
+=== PODS ===
+NAME              READY   STATUS    RESTARTS   AGE   IP            NODE   NOMINATED NODE   READINESS GATES
+gpu-job-1-z68tl   1/1     Running   0          10s   10.42.4.137   dell   <none>           <none>
+=== WORKLOADS ===
+NAME                  QUEUE    RESERVED IN    ADMITTED   FINISHED   AGE
+job-gpu-job-1-be272   gpu-lq   local-gpu-cq   True                  10s
+job-gpu-job-2-0180a   gpu-lq                  False                 8s
+=== WORKLOAD 2 DETAILS (PENDING REASON) ===
+Name:         job-gpu-job-2-0180a
+Namespace:    gpu-jobs
+Labels:       kueue.x-k8s.io/job-uid=b0bb7ce1-6646-4f06-9233-08c1adce3f5c
+Annotations:  <none>
+API Version:  kueue.x-k8s.io/v1beta2
+Kind:         Workload
+Metadata:
+  Creation Timestamp:  2026-12-16T04:22:29Z
+  Finalizers:
+    kueue.x-k8s.io/resource-in-use
+  Generation:  1
+  Owner References:
+    API Version:           batch/v1
+    Block Owner Deletion:  true
+    Controller:            true
+    Kind:                  Job
+    Name:                  gpu-job-2
+    UID:                   b0bb7ce1-6646-4f06-9233-08c1adce3f5c
+  Resource Version:        13393143
+  UID:                     0c137122-2912-47dd-b91f-ee158eb85796
+Spec:
+  Active:  true
+  Pod Sets:
+    Count:  1
+    Name:   main
+    Template:
+      Metadata:
+        Labels:
+          batch.kubernetes.io/job-name:  gpu-job-2
+      Spec:
+        Containers:
+          Args:
+            import os, subprocess, time
+from datetime import datetime, timezone
+import torch
+name = os.environ["JOB_NAME"]
+uuid = subprocess.check_output(
+    ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"]
+).decode().strip()
+print(f"[{datetime.now(timezone.utc).isoformat()}] START {name} gpu={torch.cuda.get_device_name(0)} uuid={uuid}", flush=True)
+a = torch.randn((4096, 4096), device="cuda", dtype=torch.float16)
+b = torch.randn((4096, 4096), device="cuda", dtype=torch.float16)
+torch.cuda.synchronize()
+t0 = time.perf_counter()
+iters = 0
+while time.perf_counter() - t0 < 35.0:
+    c = torch.matmul(a, b)
+    iters += 1
+torch.cuda.synchronize()
+dt = time.perf_counter() - t0
+tflops = (2 * (4096 ** 3) * iters) / dt / 1e12
+print(f"[{datetime.now(timezone.utc).isoformat()}] END   {name} iters={iters} elapsed={dt:.2f}s tflops={tflops:.2f}", flush=True)
+
+          Command:
+            python3
+            -c
+          Env:
+            Name:             JOB_NAME
+            Value:            gpu-job-2
+          Image:              vllm/vllm-openai:v0.34.0
+          Image Pull Policy:  IfNotPresent
+          Name:               gpu-bench
+          Resources:
+            Limits:
+              Memory:          4Gi
+              nvidia.com/gpu:  1
+            Requests:
+              Cpu:                     1
+              Memory:                  2Gi
+              nvidia.com/gpu:          1
+          Termination Message Path:    /dev/termination-log
+          Termination Message Policy:  File
+        Dns Policy:                    ClusterFirst
+        Restart Policy:                Never
+        Runtime Class Name:            nvidia-cdi
+        Scheduler Name:                default-scheduler
+        Security Context:
+        Termination Grace Period Seconds:  30
+    Topology Request:
+      Pod Index Label:  batch.kubernetes.io/job-completion-index
+  Priority:             0
+  Queue Name:           gpu-lq
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-16T04:22:29Z
+    Message:               couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed
+    Observed Generation:   1
+    Reason:                WaitingForQuota
+    Status:                False
+    Type:                  QuotaReserved
+    Last Transition Time:  2026-12-16T04:22:29Z
+    Message:               The workload has no reservation
+    Observed Generation:   1
+    Reason:                NoReservation
+    Status:                False
+    Type:                  Admitted
+    Last Transition Time:  2026-12-16T04:22:29Z
+    Message:               Not all pods are ready or succeeded
+    Observed Generation:   1
+    Reason:                WaitForStart
+    Status:                False
+    Type:                  PodsReady
+  Resource Requests:
+    Name:  main
+    Resources:
+      Cpu:             1
+      Memory:          2Gi
+      nvidia.com/gpu:  1
+Events:
+  Type     Reason           Age              From             Message
+  ----     ------           ----             ----             -------
+  Warning  WaitingForQuota  8s (x2 over 8s)  kueue-admission  couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed
+  Warning  WaitingForQuota  8s (x2 over 8s)  kueue-admission  couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed
+  Warning  WaitingForQuota  8s (x2 over 8s)  kueue-admission  couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed

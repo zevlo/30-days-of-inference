@@ -1,0 +1,40 @@
+=== CLUSTERQUEUE AFTER COMPLETION ===
+NAME           COHORT   STRATEGY     PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+local-gpu-cq            StrictFIFO   0                   1                    True     Ready
+=== LOCALQUEUE AFTER COMPLETION ===
+NAME     CLUSTERQUEUE   PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+gpu-lq   local-gpu-cq   0                   1                    True     Ready
+=== JOBS ===
+NAME        STATUS     COMPLETIONS   DURATION   AGE
+gpu-job-1   Complete   1/1           46s        93s
+gpu-job-2   Complete   1/1           45s        91s
+=== PODS ===
+NAME              READY   STATUS      RESTARTS   AGE   IP            NODE   NOMINATED NODE   READINESS GATES
+gpu-job-1-z68tl   0/1     Completed   0          93s   10.42.4.137   dell   <none>           <none>
+gpu-job-2-snwkr   0/1     Completed   0          46s   10.42.4.138   dell   <none>           <none>
+=== WORKLOADS ===
+NAME                  QUEUE    RESERVED IN    ADMITTED   FINISHED   AGE
+job-gpu-job-1-be272   gpu-lq   local-gpu-cq   True       True       93s
+job-gpu-job-2-0180a   gpu-lq   local-gpu-cq   True       True       91s
+=== LOGS: gpu-job-1 ===
+[2026-12-16T04:22:29.917158+00:00] START gpu-job-1 gpu=NVIDIA RTX A2000 uuid=GPU-e830f4bb-4d2d-08bd-f008-788430e946d8
+[2026-12-16T04:23:10.352037+00:00] END   gpu-job-1 iters=7963 elapsed=40.23s tflops=27.21
+=== LOGS: gpu-job-2 ===
+[2026-12-16T04:23:16.233262+00:00] START gpu-job-2 gpu=NVIDIA RTX A2000 uuid=GPU-e830f4bb-4d2d-08bd-f008-788430e946d8
+[2026-12-16T04:23:56.693754+00:00] END   gpu-job-2 iters=7847 elapsed=40.28s tflops=26.78
+=== WORKLOAD EVENTS ===
+--- workload.kueue.x-k8s.io/job-gpu-job-1-be272 ---
+Events:
+  Type    Reason         Age   From             Message
+  ----    ------         ----  ----             -------
+  Normal  QuotaReserved  95s   kueue-admission  Quota reserved in ClusterQueue local-gpu-cq, wait time since queued was 0s
+  Normal  Admitted       95s   kueue-admission  Admitted by ClusterQueue local-gpu-cq, wait time since reservation was 0s
+--- workload.kueue.x-k8s.io/job-gpu-job-2-0180a ---
+Events:
+  Type     Reason           Age                From             Message
+  ----     ------           ----               ----             -------
+  Warning  WaitingForQuota  93s (x2 over 93s)  kueue-admission  couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed
+  Warning  WaitingForQuota  93s (x2 over 93s)  kueue-admission  couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed
+  Warning  WaitingForQuota  93s (x2 over 93s)  kueue-admission  couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor rtx-a2000, 1 more needed
+  Normal   QuotaReserved    49s                kueue-admission  Quota reserved in ClusterQueue local-gpu-cq, wait time since queued was 44s
+  Normal   Admitted         49s                kueue-admission  Admitted by ClusterQueue local-gpu-cq, wait time since reservation was 0s
