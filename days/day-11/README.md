@@ -34,3 +34,7 @@
 ## Raw Logs
 
 - [alerts-firing.txt](./alerts-firing.txt)
+
+## Grafana vLLM Queue & KV Cache Telemetry
+
+![vLLM Inference Engineering Queue Alert Telemetry](./vllm-queue-alert.png)
