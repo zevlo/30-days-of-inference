@@ -1,0 +1,23 @@
+[20:52:00] Prometheus=[('pending', '8e+00')] | Alertmanager=[]
+[20:52:15] Prometheus=[('pending', '8e+00')] | Alertmanager=[]
+[20:52:30] Prometheus=[('pending', '8e+00')] | Alertmanager=[]
+[20:52:45] Prometheus=[('pending', '4e+00')] | Alertmanager=[]
+[20:53:00] Prometheus=[('firing', '4e+00')] | Alertmanager=[('active', 'vLLM request queue backing up (phi-4-mini-instruct)')]
+[20:53:16] Prometheus=[('firing', '4e+00')] | Alertmanager=[('active', 'vLLM request queue backing up (phi-4-mini-instruct)')]
+[20:53:31] Prometheus=[('firing', '4e+00')] | Alertmanager=[('active', 'vLLM request queue backing up (phi-4-mini-instruct)')]
+[20:53:46] Prometheus=[] | Alertmanager=[]
+[20:54:01] Prometheus=[] | Alertmanager=[]
+[20:54:16] Prometheus=[] | Alertmanager=[]
+[20:54:32] Prometheus=[] | Alertmanager=[]
+[20:54:47] Prometheus=[] | Alertmanager=[]
+[20:55:02] Prometheus=[] | Alertmanager=[]
+[20:55:17] Prometheus=[] | Alertmanager=[]
+[20:55:32] Prometheus=[] | Alertmanager=[]
+[20:55:47] Prometheus=[] | Alertmanager=[]
+
+=== Post-Load Rule Health Check ===
+gpu-hardware-health/GPUHighVRAMUsage: state=inactive health=ok
+gpu-hardware-health/GPUHighTemperature: state=inactive health=ok
+gpu-hardware-health/GPUWorkloadRepeatedRestarts: state=inactive health=ok
+vllm-serving-health/VllmHighRequestQueue: state=inactive health=ok
+vllm-serving-health/VllmHighKVCacheUsage: state=inactive health=ok
