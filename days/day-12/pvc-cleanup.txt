@@ -1,0 +1,40 @@
+=== BEFORE SWAP (phi-4-mini-instruct only) ===
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   98G   68G   26G  73% /root/.cache/huggingface
+4.0K	/root/.cache/huggingface/hub/CACHEDIR.TAG
+2.8G	/root/.cache/huggingface/hub/blobs
+6.2M	/root/.cache/huggingface/hub/models--ByteMaster01--phi-4-mini-instruct-awq4
+
+=== WITH BOTH MODELS CACHED ===
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   98G   70G   23G  76% /root/.cache/huggingface
+4.0K	/root/.cache/huggingface/hub/CACHEDIR.TAG
+5.3G	/root/.cache/huggingface/hub/blobs
+6.2M	/root/.cache/huggingface/hub/models--ByteMaster01--phi-4-mini-instruct-awq4
+4.4M	/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-AWQ
+total 16
+drwxr-xr-x 2 root root 4096 Dec 23 22:06 .
+drwxr-xr-x 3 root root 4096 Dec 23 22:05 ..
+lrwxrwxrwx 1 root root   52 Dec 23 22:05 .gitattributes -> ../../blobs/52373fe24473b1aa44333d318f578ae6bf04b49b
+lrwxrwxrwx 1 root root   52 Dec 23 22:05 LICENSE -> ../../blobs/6f9739bb281a3d2ade8fb5f6dd6dde597a739c80
+lrwxrwxrwx 1 root root   52 Dec 23 22:05 README.md -> ../../blobs/ad90b5de3304331448329cc784b0d5c06c4e90b7
+lrwxrwxrwx 1 root root   52 Dec 23 22:05 config.json -> ../../blobs/6820b39e24bf334bbfff5633c11aad5624ab06a0
+lrwxrwxrwx 1 root root   52 Dec 23 22:05 generation_config.json -> ../../blobs/20a8a9156fc8c3f25295ca067f61fdf120d517c5
+lrwxrwxrwx 1 root root   52 Dec 23 22:05 merges.txt -> ../../blobs/31349551d90c7606f325fe0f11bbb8bd5fa0d7c7
+lrwxrwxrwx 1 root root   76 Dec 23 22:06 model.safetensors -> ../../blobs/a7043493ebd993f5fea18794ad7b5b3e064a52023f392a7fcce7ce0984c341f0
+lrwxrwxrwx 1 root root   76 Dec 23 22:05 tokenizer.json -> ../../blobs/aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4
+lrwxrwxrwx 1 root root   52 Dec 23 22:05 tokenizer_config.json -> ../../blobs/417d038a63fa3de29cfde265caedae14d1a58d92
+lrwxrwxrwx 1 root root   52 Dec 23 22:05 vocab.json -> ../../blobs/4783fe10ac3adce15ac8f358ef5462739852c569
+
+=== AFTER CLEANUP (Qwen3 removed, phi-4-mini-instruct restored) ===
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   98G   68G   26G  73% /root/.cache/huggingface
+4.0K	/root/.cache/huggingface/hub/CACHEDIR.TAG
+2.8G	/root/.cache/huggingface/hub/blobs
+6.2M	/root/.cache/huggingface/hub/models--ByteMaster01--phi-4-mini-instruct-awq4
+Health check:
+200
+ArgoCD apps:
+NAME   SYNC     HEALTH    SELFHEAL
+root   Synced   Healthy   true
+vllm   Synced   Healthy   true
